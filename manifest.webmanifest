@@ -1,0 +1,19 @@
+{
+  "name": "Apex — Resmi Kanal Sitesi",
+  "short_name": "Apex",
+  "description": "Apex YouTube kanalının tüm cihazlarla uyumlu resmi web sitesi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#ff3b5c",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "assets/apex-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

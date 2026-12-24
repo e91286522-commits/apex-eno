@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>APEX ENO — Atakule &amp; Ankara Kalesi</title>
+  <meta name="description" content="APEX ENO YouTube kanalının Atakule ve Ankara Kalesi gezi rehberi. Fotoğraflar, bilgiler ve gerçek YouTube videoları." />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" type="image/svg+xml" href="assets/apex-icon.svg" />
+  <link rel="apple-touch-icon" href="assets/apex-icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="APEX ENO">
+        <img src="assets/apex-icon.svg" alt="" width="36" height="36" />
+        <span class="brand-text">
+          <span class="brand-name">APEX ENO</span>
+          <span id="brandSub" class="brand-sub">Ankara Gezi</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Ana menü">
+        <a id="navPlaces" href="#yerler" class="nav-link hide-sm">Yerler</a>
+        <a id="navChannel" href="https://www.youtube.com/@APEX_.0307" target="_blank" rel="noopener noreferrer" class="nav-link hide-sm">YouTube</a>
+        <button id="settingsBtn" type="button" class="settings-btn" aria-haspopup="dialog" aria-controls="settingsModal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span id="settingsLabel">Ayarlar</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div id="heroEyebrow" class="eyebrow">APEX ENO · Ankara Serisi</div>
+        <h1 id="heroTitle">Ankara'nın İki Zirvesi</h1>
+        <p id="heroDesc" class="hero-desc">
+          Atakule'nin modern manzarası ve Ankara Kalesi'nin tarihi sokakları. Fotoğraflar, bilgiler ve gerçek YouTube videoları tek yerde.
+        </p>
+        <div class="hero-actions">
+          <a id="heroCta" href="#yerler" class="btn btn-primary">Yerleri Keşfet</a>
+          <a id="heroYt" href="https://www.youtube.com/@APEX_.0307" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            Kanalı Aç
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="yerler" class="places-section">
+      <div class="container">
+        <h2 id="sectionPlaces" class="section-title">Gezilen Yerler</h2>
+        <div id="placesGrid" class="places-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span id="footerText">APEX ENO YouTube kanalı için hazırlandı.</span> · <span id="year"></span>
+    </div>
+  </footer>
+
+  <!-- Place Detail Modal -->
+  <div id="detailModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="backdrop" data-close="detailModal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="detailTitle"></h3>
+        <button type="button" class="close-btn" data-close="detailModal" aria-label="Kapat">✕</button>
+      </div>
+      <div id="detailContent" class="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Admin Modal -->
+  <div id="settingsModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="backdrop" data-close="settingsModal"></div>
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Ayarlar</h3>
+        <button type="button" class="close-btn" data-close="settingsModal" aria-label="Kapat">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="setting-block">
+          <span id="themeLabel" class="setting-label">Görünüm</span>
+          <div id="themeButtons" class="seg-row">
+            <button type="button" class="opt-btn" data-theme-choice="system">Sistem</button>
+            <button type="button" class="opt-btn" data-theme-choice="dark">Karanlık</button>
+            <button type="button" class="opt-btn" data-theme-choice="light">Açık</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <span id="languageLabel" class="setting-label">Dil</span>
+          <div id="langGrid" class="lang-grid"></div>
+        </div>
+
+        <div class="setting-block">
+          <span id="adminHeading" class="setting-label">Yönetici Girişi</span>
+
+          <div id="adminLocked">
+            <p id="adminLockedDesc" class="helper-text">Yeni gezi noktası eklemek için yönetici şifresini girin.</p>
+            <form id="adminLoginForm">
+              <div class="field">
+                <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Yönetici şifresi" required />
+              </div>
+              <button id="adminLoginBtn" type="submit" class="btn btn-primary btn-sm">Giriş Yap</button>
+              <p id="adminError" class="error-text" hidden></p>
+            </form>
+          </div>
+
+          <div id="adminUnlocked" hidden>
+            <div id="storageBadge" class="status-pill"></div>
+            <form id="addPlaceForm">
+              <div class="field">
+                <label id="lblName" for="placeName">Yer Adı</label>
+                <input id="placeName" type="text" maxlength="80" required />
+              </div>
+              <div class="field">
+                <label id="lblStatus" for="placeStatus">Durum</label>
+                <select id="placeStatus">
+                  <option id="optVisited" value="visited">Gezildi</option>
+                  <option id="optPlanned" value="planned">Gezilecek</option>
+                </select>
+              </div>
+              <div class="field">
+                <label id="lblLocation" for="placeLocation">Konum</label>
+                <input id="placeLocation" type="text" maxlength="100" required />
+              </div>
+              <div class="field">
+                <label id="lblInfo" for="placeInfo">Öne Çıkan Bilgi</label>
+                <input id="placeInfo" type="text" maxlength="120" required />
+              </div>
+              <div class="field">
+                <label id="lblTip" for="placeTip">Gezi İpucu</label>
+                <input id="placeTip" type="text" maxlength="160" />
+              </div>
+              <div class="field">
+                <label id="lblDesc" for="placeDesc">Açıklama</label>
+                <textarea id="placeDesc" maxlength="800" required></textarea>
+              </div>
+              <div class="field">
+                <label id="lblPhoto" for="placePhoto">Fotoğraf URL (opsiyonel)</label>
+                <input id="placePhoto" type="url" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label id="lblVideo" for="placeVideo">YouTube Video Linki (opsiyonel)</label>
+                <input id="placeVideo" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+              </div>
+              <div class="place-actions">
+                <button id="addPlaceBtn" type="submit" class="btn btn-primary btn-sm">Kaydet ve Ekle</button>
+                <button id="adminLogoutBtn" type="button" class="btn btn-secondary btn-sm">Çıkış Yap</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="firebase-config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
